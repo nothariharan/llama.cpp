@@ -247,7 +247,7 @@
 
 #define GGUF_VERSION 3
 
-#define GGUF_DEFAULT_ALIGNMENT 32
+#define GGUF_DEFAULT_ALIGNMENT 64
 
 #define GGML_UNUSED(x) (void)(x)
 
