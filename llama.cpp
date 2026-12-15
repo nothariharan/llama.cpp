@@ -10717,16 +10717,18 @@ void llama_sample_top_p(struct llama_context * ctx, llama_token_data_array * can
     // Compute the cumulative probabilities
     float cum_sum = 0.0f;
     size_t last_idx = candidates->size;
+    size_t i = 0;
 
-    for (size_t i = 0; i < candidates->size; ++i) {
+    while (i < candidates->size) {
         cum_sum += candidates->data[i].p;
 
         // Check if the running sum is at least p or if we have kept at least min_keep tokens
-        // we set the last index to i+1 to indicate that the current iterate should be included in the set
-        if (cum_sum >= p && i + 1 >= min_keep) {
+        // we set the last index to indicate how many tokens to keep
+        if (cum_sum >= p && i >= min_keep) {
             last_idx = i + 1;
             break;
         }
+        ++i;
     }
 
     // Resize the output vector to keep only the top-p tokens
